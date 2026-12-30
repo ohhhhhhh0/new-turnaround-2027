@@ -1250,17 +1250,17 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 0 28px;
+      padding: 0 18px;
     }
 
     .symbol-highlighter {
       position: absolute;
-      left: 13%;
-      bottom: 8px;
-      width: 74%;
-      height: 34px;
+      left: 8%;
+      bottom: 10px;
+      width: 84%;
+      height: 44px;
       background: var(--hi-bar, #7DD3FC);
-      border-radius: 10px;
+      border-radius: 12px;
       transform-origin: left center;
       transform: rotate(-2.2deg) scaleX(0);
       z-index: 0;
@@ -1279,11 +1279,11 @@
       position: relative;
       z-index: 1;
       font-family: Arial, "PingFang SC", sans-serif;
-      font-size: clamp(92px, 26vw, 118px);
+      font-size: clamp(120px, 34vw, 152px);
       font-weight: 900;
-      line-height: 0.96;
+      line-height: 0.92;
       color: var(--ink-black);
-      letter-spacing: -2px;
+      letter-spacing: -3px;
     }
 
     .card-explain {
@@ -1307,11 +1307,14 @@
     }
 
     .element-reaction-desc {
-      font-size: 13.5px;
+      font-size: clamp(11.5px, 3.3vw, 13.5px);
       font-weight: 800;
       color: #374151;
-      line-height: 1.55;
-      max-width: 270px;
+      line-height: 1.45;
+      white-space: nowrap;
+      max-width: 100%;
+      width: 100%;
+      overflow: hidden;
       margin: 10px auto 0;
     }
 
@@ -1775,7 +1778,7 @@
     /* 矮屏手机适配 */
     @media (max-height: 700px) {
       .stage { padding: 12px 15px 14px; }
-      .element-symbol { font-size: 86px; }
+      .element-symbol { font-size: 112px; }
       .p5-art-stage { width: 134px; height: 134px; }
       .p5-art-stage svg { width: 104px; height: 104px; }
       .btn { padding: 11px 16px; font-size: 17px; }
@@ -1839,7 +1842,7 @@
       const ELEMENTS = [
         {
           num: "01", sym: "Qy", cn: "轻 · 轻装元素", rarity: "仅2.4%",
-          desc: "常温下轻盈无压，遇旧包袱自动挥发。",
+          desc: "常温轻盈无压，遇旧包袱自动挥发。",
           physProp: "极轻挥发态，拒绝被旧焦虑与重担拖慢频率。",
           hiColor: "#A3FF12", shadowColor: "#2563EB", tint: "rgba(163,255,18,0.22)",
           branches: {
@@ -1850,7 +1853,7 @@
         },
         {
           num: "02", sym: "Kg", cn: "控 · 控场元素", rarity: "仅1.9%",
-          desc: "平时静置无波，遇关键局面瞬间接管全场。",
+          desc: "静置如水，遇关键局瞬间接管全场。",
           physProp: "低温静置如水，遇关键节点瞬间切换高能控场。",
           hiColor: "#7DD3FC", shadowColor: "#111111", tint: "rgba(125,211,252,0.24)",
           branches: {
@@ -1861,7 +1864,7 @@
         },
         {
           num: "03", sym: "Fp", cn: "翻 · 翻盘元素", rarity: "仅2.1%",
-          desc: "越遇逆风活性越强，遇拐点直接释放翻盘反应。",
+          desc: "越逆风越活跃，遇拐点直接翻盘。",
           physProp: "逆风高压越强，底层反冲爆发能量越大。",
           hiColor: "#FFE600", shadowColor: "#FF0055", tint: "rgba(255,230,0,0.24)",
           branches: {
@@ -1872,7 +1875,7 @@
         },
         {
           num: "04", sym: "Pg", cn: "破 · 破格元素", rarity: "仅1.7%",
-          desc: "拒绝循规蹈矩，遇新灵感瞬间触发破圈反应。",
+          desc: "不走寻常路，遇新灵感瞬间破圈。",
           physProp: "不兼容平庸模板，自带清奇破圈频率。",
           hiColor: "#FBCFE8", shadowColor: "#2563EB", tint: "rgba(251,207,232,0.30)",
           branches: {
@@ -1883,7 +1886,7 @@
         },
         {
           num: "05", sym: "Jm", cn: "精 · 精明元素", rarity: "仅2.6%",
-          desc: "对智商税完全惰性，遇真机会精准高效反应。",
+          desc: "对智商税惰性，遇真机会精准反应。",
           physProp: "自带智商税过滤层，只对高回报反应。",
           hiColor: "#FFE600", shadowColor: "#16A34A", tint: "rgba(255,230,0,0.22)",
           branches: {
@@ -1894,7 +1897,7 @@
         },
         {
           num: "06", sym: "Wz", cn: "炸 · 王炸元素", rarity: "仅1.5%",
-          desc: "低调蓄能极稳，亮出底牌瞬间释放高能反应。",
+          desc: "平时低调蓄能，亮底牌瞬间炸场。",
           physProp: "平时静默蓄能，临界点释放王炸级输出。",
           hiColor: "#A3FF12", shadowColor: "#E11D48", tint: "rgba(163,255,18,0.22)",
           branches: {
@@ -1905,7 +1908,7 @@
         },
         {
           num: "07", sym: "Sc", cn: "松 · 松弛元素", rarity: "仅2.8%",
-          desc: "常态松弛不内卷，遇顺风气场自动加速融合。",
+          desc: "松弛不内卷，遇顺风自动加速融合。",
           physProp: "低阻尼松弛结构，越放松越吸好运。",
           hiColor: "#A3FF12", shadowColor: "#16A34A", tint: "rgba(163,255,18,0.20)",
           branches: {
@@ -1916,7 +1919,7 @@
         },
         {
           num: "08", sym: "Fw", cn: "光 · 氛围元素", rarity: "仅2.2%",
-          desc: "自带暖色光感，遇日常微光瞬间折射好运。",
+          desc: "自带暖色光感，遇微光即折射好运。",
           physProp: "对温柔光波极度敏感，遇暖色即折射好运。",
           hiColor: "#FDE68A", shadowColor: "#FF0055", tint: "rgba(253,230,138,0.32)",
           branches: {
@@ -1927,7 +1930,7 @@
         },
         {
           num: "09", sym: "Zj", cn: "主 · 主角元素", rarity: "仅1.6%",
-          desc: "拒当背景配角，遇舞台灯光自动高亮显色。",
+          desc: "拒当背景板，遇聚光灯自动高亮。",
           physProp: "天生聚光体质，拒绝在人群中隐身。",
           hiColor: "#7DD3FC", shadowColor: "#FF0055", tint: "rgba(125,211,252,0.24)",
           branches: {
@@ -1938,7 +1941,7 @@
         },
         {
           num: "10", sym: "Xh", cn: "清 · 清醒元素", rarity: "仅2.0%",
-          desc: "遇噪音自动沉淀，遇关键机遇瞬间高清聚焦。",
+          desc: "遇噪音自动沉淀，遇机遇高清聚焦。",
           physProp: "自动沉淀冗余杂音，高纯度保持清醒。",
           hiColor: "#C4B5FD", shadowColor: "#2563EB", tint: "rgba(196,181,253,0.26)",
           branches: {
@@ -1949,7 +1952,7 @@
         },
         {
           num: "11", sym: "Wn", cn: "稳 · 稀有清醒元素", rarity: "仅2.3%",
-          desc: "常温下不急不躁，遇关键机遇瞬间释放高能反应。",
+          desc: "常温不急不躁，遇机遇释放高能。",
           physProp: "极耐高压，拒绝被廉价情绪氧化。",
           hiColor: "#7DD3FC", shadowColor: "#2563EB", tint: "rgba(125,211,252,0.22)",
           branches: {
@@ -1960,7 +1963,7 @@
         },
         {
           num: "12", sym: "Hh", cn: "护 · 满电元素", rarity: "仅2.5%",
-          desc: "自带防内耗保护膜，遇高压环境依然满电稳定。",
+          desc: "自带防内耗膜，高压下照样满电。",
           physProp: "外层自带屏蔽膜，拒绝精神与电量双掉线。",
           hiColor: "#A3FF12", shadowColor: "#111111", tint: "rgba(163,255,18,0.22)",
           branches: {
@@ -1971,7 +1974,7 @@
         },
         {
           num: "13", sym: "Fm", cn: "锋 · 锋芒元素", rarity: "仅1.8%",
-          desc: "晶体棱角分明，遇越界杂事瞬间利落切割。",
+          desc: "晶体棱角分明，遇越界利落切割。",
           physProp: "高硬度清晰边界，拒绝妥协与将就。",
           hiColor: "#FFE600", shadowColor: "#2563EB", tint: "rgba(255,230,0,0.22)",
           branches: {
@@ -1982,7 +1985,7 @@
         },
         {
           num: "14", sym: "Zf", cn: "折 · 翻篇元素", rarity: "仅2.4%",
-          desc: "合盖瞬间清空旧账，展开即刻生成全新赛道。",
+          desc: "合盖清空旧账，展开即开新赛道。",
           physProp: "一键清零旧缓存，快速重启全新周期。",
           hiColor: "#FBCFE8", shadowColor: "#FF0055", tint: "rgba(251,207,232,0.28)",
           branches: {
@@ -1993,7 +1996,7 @@
         },
         {
           num: "15", sym: "Js", cn: "疾 · 疾速元素", rarity: "仅1.9%",
-          desc: "反应速率拉满，遇风口瞬间比别人快半步启动。",
+          desc: "反应速率拉满，遇风口快人半步。",
           physProp: "超低延迟触发机制，专治卡顿与拖延。",
           hiColor: "#A3FF12", shadowColor: "#E11D48", tint: "rgba(163,255,18,0.22)",
           branches: {
@@ -2004,7 +2007,7 @@
         },
         {
           num: "16", sym: "Gn", cn: "燃 · 高能元素", rarity: "仅2.0%",
-          desc: "极低燃点即刻行动，遇转机毫不犹豫瞬间点燃。",
+          desc: "极低燃点易激发，遇转机即刻点燃。",
           physProp: "极低燃点易激发，一旦启动势不可挡。",
           hiColor: "#FFE600", shadowColor: "#E11D48", tint: "rgba(255,230,0,0.24)",
           branches: {
@@ -2015,7 +2018,7 @@
         },
         {
           num: "17", sym: "Sz", cn: "实 · 实在元素", rarity: "仅2.7%",
-          desc: "密度扎实不掺水，每份付出皆可置换硬核回报。",
+          desc: "密度扎实不掺水，付出皆换硬回报。",
           physProp: "高密度扎实结构，稳扎稳打回报翻倍。",
           hiColor: "#FFE600", shadowColor: "#111111", tint: "rgba(255,230,0,0.22)",
           branches: {
@@ -2026,7 +2029,7 @@
         },
         {
           num: "18", sym: "Qf", cn: "飞 · 跃迁元素", rarity: "仅1.4%",
-          desc: "稀有跃迁单质，遇 2027 拐点瞬间跨级起飞。",
+          desc: "稀有跃迁单质，遇拐点跨级起飞。",
           physProp: "稀有跃迁临界态，一遇拐点即跨级升维。",
           hiColor: "#A3FF12", shadowColor: "#FF0055", tint: "rgba(163,255,18,0.22)",
           branches: {
@@ -2038,91 +2041,543 @@
       ];
 
       /* =========================================================================
-       * 2. 9 道生活直觉测试题（同时决定 18 元素索引 + A/B/C 三大催化剂分支）
+       * 2. 千人千面 45 题丰富趣味题库（每次随机抽取 9 题 + 防重复 + 选项乱序）
        * ========================================================================= */
-      const QUESTIONS = [
+      const QUIZ_LENGTH = 9;
+      const SEEN_Q_KEY = "rare_elem_2027_seen_qids";
+
+      const QUESTION_BANK = [
+        // --- A. 深夜脑洞 & 奇怪假设 ---
         {
-          q: "2027 最想先甩掉 2026 的哪个老毛病？",
+          id: 1, cat: "weird",
+          q: "凌晨两点冰箱突然开口问你一句，你最怕它说？",
           options: [
-            { label: "半夜胡思乱想", e: 1, b: "A" },
-            { label: "精力老是掉线", e: 3, b: "B" },
-            { label: "花冤枉钱踩坑", e: 5, b: "C" },
-            { label: "差临门一脚犹豫", e: 7, b: "B" }
+            { label: "你其实不饿，只是委屈", e: 2, b: "A" },
+            { label: "明早闹钟你肯定起不来", e: 5, b: "B" },
+            { label: "剩下的酸奶已经过期了", e: 8, b: "C" },
+            { label: "2026立的flag全凉了", e: 11, b: "A" }
           ]
         },
         {
+          id: 2, cat: "weird",
+          q: "假如人生能装一个物理快捷键，你现在最想狂按？",
+          options: [
+            { label: "Ctrl+Z 撤回某次尬聊", e: 3, b: "A" },
+            { label: "F5 刷新一下精神电量", e: 6, b: "B" },
+            { label: "Alt+F4 关掉无效社交", e: 9, b: "C" },
+            { label: "Ctrl+S 存住此刻心情", e: 12, b: "A" }
+          ]
+        },
+        {
+          id: 3, cat: "weird",
+          q: "你突然获得“每天隐身10分钟”超能力，第一天干嘛？",
+          options: [
+            { label: "躲进被窝纯放空发呆", e: 4, b: "B" },
+            { label: "溜出工位偷偷晒太阳", e: 7, b: "A" },
+            { label: "把烦人消息全设静音", e: 10, b: "C" },
+            { label: "听别人背后怎么夸我", e: 13, b: "A" }
+          ]
+        },
+        {
+          id: 4, cat: "weird",
+          q: "如果2026是个APP，卸载前弹窗问你原因，你点？",
+          options: [
+            { label: "广告太多，剧情太拖沓", e: 1, b: "C" },
+            { label: "后台太耗电，人快关机", e: 5, b: "B" },
+            { label: "画质灰蒙蒙，不够好看", e: 9, b: "A" },
+            { label: "卡在原地，根本没升级", e: 14, b: "C" }
+          ]
+        },
+        {
+          id: 5, cat: "weird",
+          q: "电梯里只有你和一只会说话的猫，它递来的纸条写着？",
+          options: [
+            { label: "别硬撑了，今晚早点睡", e: 2, b: "B" },
+            { label: "下个拐角有好事等你", e: 6, b: "A" },
+            { label: "少管闲事，先赚自己的", e: 10, b: "C" },
+            { label: "你比自己想的更值钱", e: 15, b: "A" }
+          ]
+        },
+        {
+          id: 6, cat: "weird",
+          q: "误闯一家“情绪当铺”，你最想先典当掉哪样东西？",
+          options: [
+            { label: "临睡前的反复内耗", e: 3, b: "A" },
+            { label: "永远睡不饱的疲惫感", e: 7, b: "B" },
+            { label: "磨磨蹭蹭的拖延惯性", e: 11, b: "C" },
+            { label: "莫名其妙的不好意思", e: 16, b: "B" }
+          ]
+        },
+        {
+          id: 7, cat: "weird",
+          q: "给明年的自己寄一个“禁止提前拆”的盲盒，里面装？",
+          options: [
+            { label: "一张立刻出发的逃跑票", e: 4, b: "A" },
+            { label: "一管满血复活能量针", e: 8, b: "B" },
+            { label: "一份直接抄作业的答案", e: 12, b: "C" },
+            { label: "一句“恭喜你熬过来了”", e: 17, b: "A" }
+          ]
+        },
+        {
+          id: 8, cat: "weird",
+          q: "你在旧外套口袋摸出一张神秘小纸片，最希望它是？",
+          options: [
+            { label: "没兑奖的意外小彩票", e: 1, b: "C" },
+            { label: "某人偷偷塞的告白信", e: 5, b: "A" },
+            { label: "一张带薪休假免死金牌", e: 11, b: "B" },
+            { label: "写着“今年轮到你赢”", e: 15, b: "A" }
+          ]
+        },
+        {
+          id: 9, cat: "weird",
+          q: "假如明天全球停电1小时、手机全断网，你的第一反应？",
+          options: [
+            { label: "爽！终于没人能找到我", e: 2, b: "B" },
+            { label: "点盏小灯享受这片安静", e: 7, b: "A" },
+            { label: "趁机把桌面彻底清一遍", e: 12, b: "C" },
+            { label: "趴窗边看大家慌成一团", e: 16, b: "A" }
+          ]
+        },
+
+        // --- B. 挠人心的小真相 & 隐秘瞬间 ---
+        {
+          id: 10, cat: "heart",
+          q: "哪种“极小但极爽”的瞬间，最容易把你一天救回来？",
+          options: [
+            { label: "刚好赶上亮绿灯那一秒", e: 3, b: "C" },
+            { label: "回家脱鞋陷进柔软里", e: 6, b: "B" },
+            { label: "夕阳把房间照成橘子色", e: 10, b: "A" },
+            { label: "讨厌的会议临时取消了", e: 14, b: "C" }
+          ]
+        },
+        {
+          id: 11, cat: "heart",
+          q: "嘴上说着“算了无所谓”，其实最容易被哪件小事挠到？",
+          options: [
+            { label: "精心准备却没人细看", e: 1, b: "A" },
+            { label: "明明很累还要强撑笑脸", e: 5, b: "B" },
+            { label: "计划被打乱还得我兜底", e: 9, b: "C" },
+            { label: "就差一点点能拿第一", e: 13, b: "B" }
+          ]
+        },
+        {
+          id: 12, cat: "heart",
+          q: "深夜刷手机停不下来，说实话你到底在等什么？",
+          options: [
+            { label: "等一个能让我笑的画面", e: 2, b: "A" },
+            { label: "等困意彻底把我砸晕", e: 6, b: "B" },
+            { label: "舍不得把今天交出去", e: 11, b: "A" },
+            { label: "怕漏掉什么重要反转", e: 15, b: "C" }
+          ]
+        },
+        {
+          id: 13, cat: "heart",
+          q: "朋友发来一句“在吗”却没下文，你脑内第1秒闪过？",
+          options: [
+            { label: "完蛋，是不是要借钱", e: 4, b: "C" },
+            { label: "先装没看见缓两分钟", e: 8, b: "B" },
+            { label: "哇，难道有大瓜要吃？", e: 12, b: "A" },
+            { label: "直接回“啥事快说”", e: 16, b: "C" }
+          ]
+        },
+        {
+          id: 14, cat: "heart",
+          q: "你平时嘴上最硬，但其实最招架不住别人对你说？",
+          options: [
+            { label: "辛苦啦，剩下的交给我", e: 3, b: "B" },
+            { label: "我一眼觉得你很特别", e: 7, b: "A" },
+            { label: "走，我请你吃顿好的", e: 11, b: "A" },
+            { label: "你刚才那步做得太绝了", e: 17, b: "C" }
+          ]
+        },
+        {
+          id: 15, cat: "heart",
+          q: "每次立誓“明天起重新做人”，最先破功的通常是？",
+          options: [
+            { label: "闹钟响后再躺五分钟", e: 2, b: "B" },
+            { label: "忍不住又点了杯奶茶", e: 6, b: "A" },
+            { label: "清单列太满直接摆烂", e: 10, b: "C" },
+            { label: "刷手机一抬头又两点", e: 14, b: "A" }
+          ]
+        },
+        {
+          id: 16, cat: "heart",
+          q: "把你2026的委屈榨成一杯饮料，喝起来最像？",
+          options: [
+            { label: "冰美式，苦但越喝越清醒", e: 1, b: "C" },
+            { label: "气泡水，表面平静内里冒火", e: 5, b: "B" },
+            { label: "温白开，没啥味但咽得发堵", e: 9, b: "A" },
+            { label: "柠檬茶，酸得皱眉又上头", e: 13, b: "A" }
+          ]
+        },
+        {
+          id: 17, cat: "heart",
+          q: "哪一种“突然的松弛感”，最让你觉得活着真好？",
+          options: [
+            { label: "周五晚不用定明天闹钟", e: 4, b: "B" },
+            { label: "银行卡悄悄多了一笔账", e: 8, b: "C" },
+            { label: "洗完澡闻到喜欢的香味", e: 12, b: "A" },
+            { label: "一个人逛街买到心头好", e: 16, b: "A" }
+          ]
+        },
+        {
+          id: 18, cat: "heart",
+          q: "你最想偷偷删掉自己大脑里的哪段“尴尬缓存”？",
+          options: [
+            { label: "半夜发出又后悔的话", e: 3, b: "A" },
+            { label: "当众嘴瓢说错词瞬间", e: 7, b: "C" },
+            { label: "为不值得的人熬的夜", e: 11, b: "B" },
+            { label: "买回来吃灰的冲动单", e: 15, b: "C" }
+          ]
+        },
+
+        // --- C. 感官色彩直觉（含色块题） ---
+        {
+          id: 19, cat: "color",
           q: "第一眼直觉，哪一抹色最像你 2027 的好运色？",
           options: [
             { label: "静谧冰川银", swatch: "#94A3B8", e: 2, b: "C" },
-            { label: "治愈青柠绿", swatch: "#65A30D", e: 4, b: "B" },
-            { label: "日落暖琥珀", swatch: "#EA580C", e: 6, b: "A" },
-            { label: "电光克莱因", swatch: "#2563EB", e: 8, b: "A" }
+            { label: "治愈青柠绿", swatch: "#65A30D", e: 6, b: "B" },
+            { label: "日落暖琥珀", swatch: "#EA580C", e: 10, b: "A" },
+            { label: "电光克莱因", swatch: "#2563EB", e: 14, b: "A" }
           ]
         },
         {
-          q: "把好运做成随身小物，你最先看重哪一点？",
+          id: 20, cat: "color",
+          q: "挑一块代表你明年心境的“颜料块”，你先摸哪块？",
           options: [
-            { label: "颜值氛围拉满", e: 1, b: "A" },
-            { label: "护体提神管用", e: 3, b: "B" },
-            { label: "顺手耐用提效", e: 5, b: "C" },
-            { label: "小众绝不撞款", e: 7, b: "A" }
+            { label: "奶油芝士黄", swatch: "#FACC15", e: 3, b: "A" },
+            { label: "森林冷杉绿", swatch: "#15803D", e: 7, b: "B" },
+            { label: "玫瑰微醺粉", swatch: "#F43F5E", e: 11, b: "A" },
+            { label: "午夜石墨黑", swatch: "#1E293B", e: 15, b: "C" }
           ]
         },
         {
-          q: "周末难得彻底放空，你更想怎么回血？",
+          id: 21, cat: "color",
+          q: "如果 2027 转机有专属配色，哪一抹最让你心动？",
           options: [
-            { label: "点香氛洗个热水澡", e: 2, b: "A" },
-            { label: "补觉拉伸调理状态", e: 4, b: "B" },
-            { label: "整理桌面规划下周", e: 6, b: "C" },
-            { label: "喝杯精品咖找灵感", e: 8, b: "A" }
+            { label: "荧光薄荷青", swatch: "#2DD4BF", e: 4, b: "B" },
+            { label: "霓虹洋红光", swatch: "#EC4899", e: 8, b: "A" },
+            { label: "琥珀焦糖棕", swatch: "#B45309", e: 12, b: "C" },
+            { label: "晴空澄澈蓝", swatch: "#38BDF8", e: 16, b: "B" }
           ]
         },
         {
-          q: "前面突然多了一扇锁住的门，你下意识怎么破局？",
+          id: 22, cat: "sensory",
+          q: "闭眼想象一个瞬间让你回血的声音，你最想听？",
           options: [
-            { label: "先冷静看清门锁结构", e: 1, b: "C" },
-            { label: "蓄满体力直接正面破", e: 3, b: "B" },
-            { label: "绕道找扇自带光的窗", e: 5, b: "A" },
-            { label: "想到办法 5 分钟开干", e: 7, b: "C" }
+            { label: "暴雨敲在玻璃窗上的声", e: 2, b: "A" },
+            { label: "冰块掉进玻璃杯的脆响", e: 6, b: "C" },
+            { label: "按摩完脖子咔哒松开声", e: 10, b: "B" },
+            { label: "收款到账的清脆叮咚声", e: 14, b: "C" }
           ]
         },
         {
-          q: "2027 突然多出一笔意外小奖金，你会先拿去？",
+          id: 23, cat: "sensory",
+          q: "推开一扇通往 2027 的门，扑面而来的味道最好是？",
           options: [
-            { label: "升级居家氛围感", e: 2, b: "A" },
-            { label: "给精力状态大充电", e: 4, b: "B" },
-            { label: "买件顺手提效神器", e: 6, b: "C" },
-            { label: "稳稳留着等大机会", e: 9, b: "C" }
+            { label: "刚晒过太阳的暖被子香", e: 1, b: "B" },
+            { label: "雨后松林混着泥土清香", e: 5, b: "A" },
+            { label: "现磨黑咖啡的微苦焦香", e: 9, b: "C" },
+            { label: "剥开新鲜橘子的清甜味", e: 13, b: "A" }
           ]
         },
         {
-          q: "状态突然卡壳 10 分钟，你最常用的重启键是？",
+          id: 24, cat: "sensory",
+          q: "挑一个最像你此刻真实状态的“奇怪电量描述”：",
           options: [
-            { label: "换首 BGM 闻点好香", e: 3, b: "A" },
-            { label: "起身拉伸补口能量", e: 5, b: "B" },
-            { label: "清桌面列待办清单", e: 7, b: "C" },
-            { label: "闭眼彻底放空 5 分钟", e: 9, b: "B" }
+            { label: "剩8%电量但坚决不充", e: 3, b: "B" },
+            { label: "刚拆封还没撕膜的满格", e: 7, b: "C" },
+            { label: "充一宿才到80%的慢充", e: 11, b: "A" },
+            { label: "外表省电模式内里发烫", e: 15, b: "B" }
           ]
         },
         {
+          id: 25, cat: "sensory",
+          q: "如果好运能像天气一样预约，你给 2027 下单哪种？",
+          options: [
+            { label: "22℃微风不燥的晴天", e: 4, b: "B" },
+            { label: "推窗就能看见的晚霞天", e: 8, b: "A" },
+            { label: "干脆利落不下雨的晴空", e: 12, b: "C" },
+            { label: "躲在屋里听雨的微凉天", e: 16, b: "A" }
+          ]
+        },
+        {
+          id: 26, cat: "sensory",
+          q: "餐桌上突然多出一道“2027开运菜”，你直觉会夹？",
+          options: [
+            { label: "外脆里嫩的爆汁炸物", e: 2, b: "A" },
+            { label: "一口暖到胃里的鲜汤", e: 6, b: "B" },
+            { label: "清爽解腻的冰镇果盘", e: 10, b: "C" },
+            { label: "看着普通但巨下饭的菜", e: 17, b: "C" }
+          ]
+        },
+        {
+          id: 27, cat: "sensory",
+          q: "你更迷恋哪种“一摸到就莫名安心”的物理触感？",
+          options: [
+            { label: "冰凉顺滑的金属质感", e: 1, b: "C" },
+            { label: "软乎乎陷进去的云朵感", e: 5, b: "B" },
+            { label: "带着体温的温润陶瓷感", e: 9, b: "A" },
+            { label: "轻到几乎没重量的空气", e: 14, b: "B" }
+          ]
+        },
+
+        // --- D. 生活怪癖 & 社交微反应 ---
+        {
+          id: 28, cat: "habit",
+          q: "聚会散场大家都在客套，你表面笑眯眯，其实内心在？",
+          options: [
+            { label: "倒计时还有几分钟到家", e: 3, b: "B" },
+            { label: "复盘刚才谁的穿搭好看", e: 7, b: "A" },
+            { label: "盘算明天几点能自然醒", e: 11, b: "B" },
+            { label: "脑内已经开完复盘会了", e: 15, b: "C" }
+          ]
+        },
+        {
+          id: 29, cat: "habit",
+          q: "快递柜弹出一个“没印象买过”的包裹，你猜里面是？",
+          options: [
+            { label: "深夜上头下单的奇葩小物", e: 2, b: "A" },
+            { label: "买一送一附赠的神秘赠品", e: 6, b: "C" },
+            { label: "某位朋友寄的投喂惊喜", e: 10, b: "A" },
+            { label: "早忘掉的养生续命装备", e: 14, b: "B" }
+          ]
+        },
+        {
+          id: 30, cat: "habit",
+          q: "你的手机相册里，数量最离谱的一类照片其实是？",
+          options: [
+            { label: "随手拍的天空晚霞小猫", e: 1, b: "A" },
+            { label: "存着“以后再看”的截图", e: 5, b: "C" },
+            { label: "买东西比价留下的截图", e: 9, b: "C" },
+            { label: "好吃的但一直没发圈", e: 13, b: "A" }
+          ]
+        },
+        {
+          id: 31, cat: "habit",
+          q: "状态突然卡壳10分钟，你最常用的奇怪重启键是？",
+          options: [
+            { label: "换首BGM顺手点个好闻的", e: 4, b: "A" },
+            { label: "起身扭脖子猛喝一大口水", e: 8, b: "B" },
+            { label: "把桌面歪掉的东西摆齐", e: 12, b: "C" },
+            { label: "盯天花板纯放空三分钟", e: 16, b: "B" }
+          ]
+        },
+        {
+          id: 32, cat: "habit",
+          q: "买东西时哪种“小念头”最容易让你瞬间剁手？",
+          options: [
+            { label: "哇，摆桌上也太好看了", e: 2, b: "A" },
+            { label: "买它！能让我少受点罪", e: 6, b: "B" },
+            { label: "摊下来每天几毛钱超值", e: 10, b: "C" },
+            { label: "管他的，先哄自己开心", e: 17, b: "A" }
+          ]
+        },
+        {
+          id: 33, cat: "habit",
+          q: "周末原本约好的局临时鸽了，你真实的反应是？",
+          options: [
+            { label: "表面遗憾，内心放烟花", e: 3, b: "B" },
+            { label: "刚好！自己去喝杯好咖", e: 7, b: "A" },
+            { label: "趁机把积压杂事一口清", e: 11, b: "C" },
+            { label: "换身睡衣直接躺回被窝", e: 15, b: "B" }
+          ]
+        },
+        {
+          id: 34, cat: "habit",
+          q: "你在人群里自带哪种偷偷开启的“隐形雷达”？",
+          options: [
+            { label: "一秒嗅出谁气氛不对劲", e: 1, b: "A" },
+            { label: "瞬间算清哪条路最省时", e: 5, b: "C" },
+            { label: "精准锁定全场最舒服座位", e: 9, b: "B" },
+            { label: "总能发现别人漏掉的彩蛋", e: 14, b: "A" }
+          ]
+        },
+        {
+          id: 35, cat: "habit",
+          q: "前面突然多出一扇锁住的门，你下意识怎么破局？",
+          options: [
+            { label: "先冷静看清门锁结构", e: 4, b: "C" },
+            { label: "蓄满体力直接正面破开", e: 8, b: "B" },
+            { label: "绕道找扇自带光的窗", e: 12, b: "A" },
+            { label: "想到办法5分钟就开干", e: 16, b: "C" }
+          ]
+        },
+        {
+          id: 36, cat: "habit",
+          q: "明天不用上班也不用回消息，你最想干的“怪事”是？",
+          options: [
+            { label: "坐公交从起点坐到终点", e: 2, b: "A" },
+            { label: "一口气睡满12小时不醒", e: 6, b: "B" },
+            { label: "把手机废图一口气删光", e: 10, b: "C" },
+            { label: "去陌生街区盲选一家店", e: 15, b: "A" }
+          ]
+        },
+
+        // --- E. 2027 翻盘暗号 & 隐藏愿望 ---
+        {
+          id: 37, cat: "twist",
+          q: "2027 突然多出一笔意外小奖金，你会偷偷先拿去？",
+          options: [
+            { label: "把小窝改成梦中情房", e: 1, b: "A" },
+            { label: "给身体精力做次大保养", e: 5, b: "B" },
+            { label: "换套顺手到飞起的装备", e: 9, b: "C" },
+            { label: "稳稳存好等更大的机会", e: 13, b: "C" }
+          ]
+        },
+        {
+          id: 38, cat: "twist",
           q: "明年朋友夸你最多的一句话，你最希望听到？",
           options: [
-            { label: "你最近状态太绝了", e: 2, b: "A" },
-            { label: "你怎么永远精力满满", e: 5, b: "B" },
-            { label: "做事又快又稳真省心", e: 8, b: "C" },
-            { label: "不声不响就翻盘了", e: 11, b: "A" }
+            { label: "你最近状态怎么这么绝", e: 3, b: "A" },
+            { label: "你怎么永远精力拉满啊", e: 7, b: "B" },
+            { label: "做事又快又稳真省心", e: 11, b: "C" },
+            { label: "不声不响就悄悄翻盘了", e: 15, b: "A" }
           ]
         },
         {
+          id: 39, cat: "twist",
+          q: "2027 最想一脚踹飞的 2026 老毛病是？",
+          options: [
+            { label: "半夜脑子停不下来乱想", e: 2, b: "A" },
+            { label: "电量掉得比手机还快", e: 6, b: "B" },
+            { label: "爱花冤枉钱总踩智商税", e: 10, b: "C" },
+            { label: "临门一脚总爱犹豫半拍", e: 14, b: "C" }
+          ]
+        },
+        {
+          id: 40, cat: "twist",
+          q: "如果 2027 给你开一个“微弱但超好用”的外挂，你选？",
+          options: [
+            { label: "每天睡6小时顶10小时", e: 4, b: "B" },
+            { label: "每次排的队永远走最快", e: 8, b: "C" },
+            { label: "随手一拍都是人生大片", e: 12, b: "A" },
+            { label: "坏情绪5分钟自动清空", e: 16, b: "B" }
+          ]
+        },
+        {
+          id: 41, cat: "twist",
+          q: "你的 2027 人生剧本，最想删掉哪种烦人桥段？",
+          options: [
+            { label: "没完没了的无效拉扯", e: 1, b: "C" },
+            { label: "熬最晚的夜顶最重眼圈", e: 5, b: "B" },
+            { label: "委屈自己去迁就别人", e: 9, b: "A" },
+            { label: "机会来了却还没准备好", e: 17, b: "C" }
+          ]
+        },
+        {
+          id: 42, cat: "twist",
+          q: "2027 开局系统送你一件新手Buff，你秒领哪件？",
+          options: [
+            { label: "颜值氛围光环 +99%", e: 3, b: "A" },
+            { label: "护体抗疲劳护盾 +99%", e: 7, b: "B" },
+            { label: "效率暴击顺手度 +99%", e: 11, b: "C" },
+            { label: "避坑直觉雷达 +99%", e: 15, b: "C" }
+          ]
+        },
+        {
+          id: 43, cat: "twist",
+          q: "2027 年底回头看，哪种画面最让你觉得“今年值了”？",
+          options: [
+            { label: "终于活成自己喜欢的样子", e: 2, b: "A" },
+            { label: "体检报告全绿精力超稳", e: 6, b: "B" },
+            { label: "存款和底气一起肉眼涨", e: 10, b: "C" },
+            { label: "轻轻松松把难关全翻篇", e: 14, b: "B" }
+          ]
+        },
+        {
+          id: 44, cat: "twist",
           q: "凭第一直觉，点一枚 2027 最旺你的翻盘暗号：",
           options: [
-            { label: "✦ 稳稳翻盘", e: 1, b: "B" },
-            { label: "⚡ 轻装赢局", e: 4, b: "A" },
-            { label: "↗ 快人一步", e: 7, b: "C" },
-            { label: "★ 自带高光", e: 10, b: "A" }
+            { label: "✦ 稳稳翻盘", e: 4, b: "B" },
+            { label: "⚡ 轻装赢局", e: 8, b: "A" },
+            { label: "↗ 快人一步", e: 12, b: "C" },
+            { label: "★ 自带高光", e: 16, b: "A" }
+          ]
+        },
+        {
+          id: 45, cat: "twist",
+          q: "给你的 2027 选一个“非官方副标题”，你挑哪句？",
+          options: [
+            { label: "《别催，我在悄悄憋大招》", e: 1, b: "C" },
+            { label: "《不内耗，先把自己养好》", e: 6, b: "B" },
+            { label: "《今年换我站进聚光灯》", e: 11, b: "A" },
+            { label: "《轻装上阵，顺风开局》", e: 17, b: "A" }
           ]
         }
       ];
+
+      function shuffleArray(list) {
+        const arr = list.slice();
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+        }
+        return arr;
+      }
+
+      function readSeenQuestionIds() {
+        try {
+          const raw = localStorage.getItem(SEEN_Q_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveSeenQuestionIds(ids) {
+        try {
+          localStorage.setItem(SEEN_Q_KEY, JSON.stringify(ids));
+        } catch (e) {}
+      }
+
+      /* 千人千面抽题：优先从未答过的题中分层抽取（含 1 道色彩直觉题 + 8 道多元怪趣题），并打乱题序与选项 */
+      function pickSessionQuestions(count) {
+        const seen = new Set(readSeenQuestionIds());
+        const pickFrom = (pool, need) => {
+          const unseen = shuffleArray(pool.filter((q) => !seen.has(q.id)));
+          const chosen = unseen.slice(0, need);
+          if (chosen.length < need) {
+            const seenPool = shuffleArray(pool.filter((q) => seen.has(q.id)));
+            chosen.push(...seenPool.slice(0, need - chosen.length));
+          }
+          return chosen;
+        };
+
+        const colorPool = QUESTION_BANK.filter((q) => q.cat === "color");
+        const twistPool = QUESTION_BANK.filter((q) => q.cat === "twist");
+        const bodyCats = ["weird", "heart", "sensory", "habit"];
+
+        const colorPick = pickFrom(colorPool, 1);
+        const twistPicks = pickFrom(twistPool, 2);
+        const finaleQ = twistPicks[0];
+        const midTwist = twistPicks.slice(1);
+
+        const bodyPicked = [];
+        bodyCats.forEach((cat) => {
+          const pool = QUESTION_BANK.filter((q) => q.cat === cat);
+          bodyPicked.push(...pickFrom(pool, 1));
+        });
+
+        const usedIds = new Set([...colorPick, ...twistPicks, ...bodyPicked].map((q) => q.id));
+        const remainNeed = Math.max(0, count - usedIds.size);
+        if (remainNeed > 0) {
+          const restPool = QUESTION_BANK.filter((q) => q.cat !== "color" && !usedIds.has(q.id));
+          bodyPicked.push(...pickFrom(restPool, remainNeed));
+        }
+
+        const middle = shuffleArray([...colorPick, ...midTwist, ...bodyPicked]).slice(0, count - 1);
+        const finalList = [...middle, finaleQ].map((q) => ({
+          ...q,
+          options: shuffleArray(q.options)
+        }));
+
+        const nextSeen = Array.from(new Set([...seen, ...finalList.map((q) => q.id)]));
+        saveSeenQuestionIds(nextSeen.length >= QUESTION_BANK.length - 4 ? finalList.map((q) => q.id) : nextSeen);
+        return finalList;
+      }
 
       /* =========================================================================
        * 3. 专属画图板粗描边 SVG 商品插画库（覆盖全部 54 款好物）
@@ -2283,7 +2738,8 @@
       const state = {
         page: 1,
         qIndex: 0,
-        answers: new Array(QUESTIONS.length).fill(null),
+        sessionQuestions: pickSessionQuestions(QUIZ_LENGTH),
+        answers: new Array(QUIZ_LENGTH).fill(null),
         matchedElement: ELEMENTS[10], // 默认 #11 Wn
         matchedBranch: "A",
         sampleId: "#2027-0827",
@@ -2339,29 +2795,41 @@
         state.p1Intervals.forEach(clearInterval); state.p1Intervals = [];
         state.p1Timeouts.forEach(clearTimeout); state.p1Timeouts = [];
         state.p4Timeouts.forEach(clearTimeout); state.p4Timeouts = [];
+        if (appShell) appShell.style.transform = "";
       }
 
-      /* 根据 6 题答案同时算出 18 元素之一 + A/B/C 分支之一 */
+      function fitSingleLineText(el, maxPx, minPx) {
+        if (!el) return;
+        let size = maxPx;
+        el.style.fontSize = size + "px";
+        while (el.scrollWidth > el.clientWidth + 1 && size > minPx) {
+          size = Math.max(minPx, +(size - 0.5).toFixed(1));
+          el.style.fontSize = size + "px";
+        }
+      }
+
+      /* 根据 9 题答案与题号指纹算出 18 元素之一 + A/B/C 分支之一 */
       function computeResult() {
         let sum = 0;
         const bCount = { A: 0, B: 0, C: 0 };
         state.answers.forEach((ans, idx) => {
           if (!ans) return;
-          sum += ans.e * (idx + 2);
+          const qObj = state.sessionQuestions[idx];
+          const qSeed = qObj ? qObj.id : (idx + 1);
+          sum += ans.e * (idx + 3) + qSeed * 5;
           bCount[ans.b] = (bCount[ans.b] || 0) + 1;
         });
 
-        const elemIdx = sum % ELEMENTS.length;
+        const elemIdx = Math.abs(sum) % ELEMENTS.length;
         state.matchedElement = ELEMENTS[elemIdx];
 
-        let bestB = "A";
-        if (bCount.B > bCount[bestB]) bestB = "B";
-        if (bCount.C > bCount[bestB]) bestB = "C";
-        state.matchedBranch = bestB;
+        const maxVotes = Math.max(bCount.A, bCount.B, bCount.C);
+        const tied = ["A", "B", "C"].filter((k) => bCount[k] === maxVotes);
+        state.matchedBranch = tied[Math.abs(sum) % tied.length];
 
         const rand4 = String(1000 + ((sum * 137 + Date.now()) % 8999));
         state.sampleId = "#2027-" + rand4;
-        state.matchPct = 97 + (sum % 3);
+        state.matchPct = 97 + (Math.abs(sum) % 3);
       }
 
       /* =========================================================================
@@ -2571,8 +3039,9 @@
         `;
 
         document.getElementById("startBtn").addEventListener("click", () => {
+          state.sessionQuestions = pickSessionQuestions(QUIZ_LENGTH);
           state.qIndex = 0;
-          state.answers = new Array(QUESTIONS.length).fill(null);
+          state.answers = new Array(state.sessionQuestions.length).fill(null);
           state.page = 2;
           render();
         });
@@ -2771,8 +3240,8 @@
        * Page 2: 9 题直觉测试页（底部按钮文案严格为「生成元素」）
        * ------------------------------------------------------------------------- */
       function renderPage2() {
-        const totalQ = QUESTIONS.length;
-        const q = QUESTIONS[state.qIndex];
+        const totalQ = state.sessionQuestions.length;
+        const q = state.sessionQuestions[state.qIndex];
         const selected = state.answers[state.qIndex];
         const isLast = state.qIndex === totalQ - 1;
 
@@ -3036,6 +3505,8 @@
         function resetUI() {
           wrap.classList.remove("is-holding");
           wrap.style.transform = "";
+          core.style.transform = "";
+          appShell.style.transform = "";
           core.classList.remove("phase-2", "phase-3", "phase-4");
           progressCircle.style.strokeDashoffset = String(CIRC);
           coreLabel.textContent = "按住";
@@ -3098,8 +3569,8 @@
             coreAtomSym.textContent = rEl.sym;
           }
 
-          const vibStage = Math.floor(ratio * 5);
-          if (vibStage > lastVibStage) { lastVibStage = vibStage; safeVibrate(14 + vibStage * 6); }
+          const vibStage = Math.floor(ratio * 8);
+          if (vibStage > lastVibStage) { lastVibStage = vibStage; safeVibrate(10 + vibStage * 6); }
 
           aura.style.opacity = (0.35 + ratio * 0.65).toFixed(2);
           aura.style.transform = `scale(${(0.55 + ratio * 0.95).toFixed(2)})`;
@@ -3110,16 +3581,39 @@
           orbitOuter.style.transform = `rotate(${orbitOuterAngle.toFixed(1)}deg)`;
           orbitInner.style.transform = `rotate(${orbitInnerAngle.toFixed(1)}deg)`;
 
-          if (ratio > 0.22) {
-            const amp = (ratio - 0.2) * 5.2;
-            wrap.style.transform = `translate(${((Math.random()*2-1)*amp).toFixed(1)}px, ${((Math.random()*2-1)*amp).toFixed(1)}px)`;
+          // 由弱渐强抖动：按住瞬间开始微颤，随蓄力非线性增强至高能剧烈抖动
+          const shakePower = Math.pow(ratio, 1.85);
+          const stageAmp = 0.8 + shakePower * 12.2;
+          const rotAmp = 0.14 + shakePower * 2.2;
+          const sx = ((Math.random() * 2 - 1) * stageAmp).toFixed(1);
+          const sy = ((Math.random() * 2 - 1) * stageAmp).toFixed(1);
+          const srot = ((Math.random() * 2 - 1) * rotAmp).toFixed(2);
+          wrap.style.transform = `translate3d(${sx}px, ${sy}px, 0) rotate(${srot}deg)`;
+
+          const coreAmp = 0.6 + shakePower * 5.8;
+          const cxJ = ((Math.random() * 2 - 1) * coreAmp).toFixed(1);
+          const cyJ = ((Math.random() * 2 - 1) * coreAmp).toFixed(1);
+          const pulseScale = (0.93 + Math.sin(ts * 0.045) * (0.014 + shakePower * 0.032)).toFixed(3);
+          core.style.transform = `translate3d(${cxJ}px, ${cyJ}px, 0) scale(${pulseScale})`;
+
+          if (ratio > 0.45) {
+            const shellRatio = (ratio - 0.45) / 0.55;
+            const shellAmp = Math.pow(shellRatio, 1.6) * 5.2;
+            const shx = ((Math.random() * 2 - 1) * shellAmp).toFixed(1);
+            const shy = ((Math.random() * 2 - 1) * shellAmp).toFixed(1);
+            appShell.style.transform = `translate3d(${shx}px, ${shy}px, 0)`;
+          } else {
+            appShell.style.transform = "";
           }
+
           if (ts - lastParticleTs >= Math.max(55, 185 - ratio * 130)) { lastParticleTs = ts; spawnInward(ratio); }
           if (ratio > 0.24 && ts - lastBubbleTs >= Math.max(70, 210 - ratio * 140)) { lastBubbleTs = ts; spawnBubble(); }
 
           if (ratio >= 1) {
             completed = true; isHolding = false;
             wrap.style.transform = "";
+            core.style.transform = "";
+            appShell.style.transform = "";
             coreAtomNum.textContent = state.matchedElement.num;
             coreAtomSym.textContent = state.matchedElement.sym;
             coreLabel.textContent = "已定位!";
@@ -3250,6 +3744,9 @@
           }, 1080));
         }
 
+        const descEl = stage.querySelector(".element-reaction-desc");
+        requestAnimationFrame(() => fitSingleLineText(descEl, 13.5, 9.5));
+
         rareCard.addEventListener("click", triggerCardAnim);
         document.getElementById("openAdBtn").addEventListener("click", openAdModal);
         triggerCardAnim();
@@ -3299,8 +3796,7 @@
 
             <footer class="p5-actions">
               <button class="btn btn-primary btn-shine" id="buyBtn" type="button">一键加购</button>
-              <button class="btn btn-outline" id="savePosterBtn" type="button">保存我的2027元素格</button>
-              <button class="retest-link" id="retestBtn" type="button">↻ 再测一次</button>
+              <button class="btn btn-outline" id="savePosterBtn" type="button">晒我的2027元素格</button>
             </footer>
           </div>
         `;
@@ -3318,10 +3814,7 @@
           document.getElementById("posterModal").classList.add("open");
         });
 
-        document.getElementById("retestBtn").addEventListener("click", () => {
-          state.page = 1;
-          render();
-        });
+
       }
 
       /* =========================================================================
@@ -3449,7 +3942,7 @@
         drawRoundedRect(ctx, -206, -92, 412, 74, 16, el.hiColor, null, 0);
         ctx.restore();
         ctx.textAlign = "center"; ctx.fillStyle = "#111111";
-        ctx.font = '900 220px Arial, "PingFang SC", sans-serif';
+        ctx.font = '900 244px Arial, "PingFang SC", sans-serif';
         ctx.fillText(el.sym, -4, -118);
 
         // 第一行解释：元素名称胶囊框（修复背景色覆盖 fillStyle 导致文字变空白的问题）
