@@ -1534,9 +1534,13 @@
       flex-shrink: 0;
     }
 
+    .p5-actions .btn,
     .p5-actions .btn-outline {
-      font-size: 17px;
-      padding: 11px 16px;
+      width: 100%;
+      font-size: 20px;
+      padding: 14px 20px;
+      line-height: 1.25;
+      box-sizing: border-box;
     }
 
     .retest-link {
@@ -4146,7 +4150,7 @@
               <div class="options-grid">${optionsHtml}</div>
               ${isLast ? `
                 <div class="quiz-submit-wrap">
-                  <button class="btn btn-primary btn-shine" id="quizSubmitBtn" ${selected ? "" : "disabled"} type="button">生成元素</button>
+                  <button class="btn btn-primary btn-shine" id="quizSubmitBtn" ${selected ? "" : "disabled"} type="button">提交</button>
                 </div>` : ""}
             </div>
           </div>
@@ -4698,8 +4702,8 @@
             </section>
 
             <footer class="p5-actions">
-              <button class="btn btn-primary btn-shine" id="buyBtn" type="button">一键加购</button>
               <button class="btn btn-outline" id="savePosterBtn" type="button">晒我的2027元素格</button>
+                <button class="btn btn-primary btn-shine" id="buyBtn" type="button">顺手买一件</button>
             </footer>
           </div>
         `;
