@@ -1507,17 +1507,46 @@
     }
 
     .cta-eyebrow {
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 900;
-      color: var(--ink-muted);
-      letter-spacing: 0.5px;
+      color: #374151;
+      letter-spacing: 0.4px;
       margin-bottom: 8px;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
     }
 
-    .cta-eyebrow-icon { color: var(--ink-red); font-size: 12.5px; }
+    .cta-eyebrow-icon { color: var(--ink-red); font-size: 13.5px; display: inline-block; }
+    .cta-hand-bob { animation: eyebrowBob 1.05s ease-in-out infinite; }
+    @keyframes eyebrowBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(3.5px); }
+    }
+
+    .p4-cta-btn {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      animation: p4CtaPulse 1.85s ease-in-out 1.0s infinite;
+    }
+    .cta-btn-arrow {
+      display: inline-block;
+      font-weight: 900;
+      animation: ctaArrowNudge 1.05s ease-in-out infinite;
+    }
+    @keyframes p4CtaPulse {
+      0%, 100% { transform: rotate(-0.8deg) scale(1); }
+      50% { transform: rotate(-0.8deg) scale(1.036); }
+    }
+    @keyframes ctaArrowNudge {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(5px); }
+    }
 
     /* =========================================================================
      * Page 5: 元素格专属催化剂揭晓页（54 款京东联盟高佣好物）
@@ -4777,10 +4806,10 @@
 
             <footer class="p4-cta-area">
               <div class="cta-eyebrow">
-                <span class="cta-eyebrow-icon">⚡</span>
-                <span>插播一段广告马上揭晓</span>
+                <span class="cta-eyebrow-icon cta-hand-bob">👇</span>
+                <span>还没完！点下方拆封你的2027外挂</span>
               </div>
-              <button class="btn btn-primary btn-shine" id="openAdBtn" type="button">你的元素格催化剂</button>
+              <button class="btn btn-primary btn-shine p4-cta-btn" id="openAdBtn" type="button"><span>拆封我的专属催化剂</span><span class="cta-btn-arrow">→</span></button>
             </footer>
           </div>
         `;
