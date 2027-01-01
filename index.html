@@ -1496,6 +1496,64 @@
     .prop-label { font-weight: 900; color: var(--ink-blue); white-space: nowrap; flex-shrink: 0; }
     .prop-text { font-weight: 800; color: #1F2937; }
 
+    .p1-invite-banner {
+      margin: 4px auto 2px;
+      padding: 5px 12px;
+      background: #FFF1F2;
+      border: 2px dashed #E11D48;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 96%;
+      box-shadow: 2px 2px 0 #FFE600;
+      font-size: 12px;
+      font-weight: 900;
+      color: #E11D48;
+    }
+    .p4-step-pill {
+      margin-left: 8px;
+      padding: 2px 8px;
+      border: 2px dashed #E11D48;
+      border-radius: 999px;
+      background: #FFF1F2;
+      color: #E11D48;
+      font-size: 11px;
+      font-weight: 900;
+    }
+    .duo-reaction-strip {
+      width: 100%;
+      border: 2.5px solid #111111;
+      border-radius: 13px;
+      background: #FFFBEB;
+      box-shadow: 3px 3px 0 #FF0055;
+      padding: 8px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .duo-reaction-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .duo-reaction-pair { font-size: 11px; font-weight: 900; color: #2563EB; }
+    .duo-reaction-tag {
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: #111111;
+      color: #A3FF12;
+      font-size: 10px;
+      font-weight: 900;
+    }
+    .duo-reaction-title { font-size: 14px; font-weight: 900; color: #E11D48; }
+    .duo-reaction-desc { font-size: 11px; font-weight: 800; color: #374151; line-height: 1.38; }
+    .p4-next-pass {
+      border-top: 2px dashed rgba(17, 17, 17, 0.22);
+      padding-top: 8px;
+    }
+
     .p4-cta-area {
       position: relative;
       z-index: 6;
@@ -4744,7 +4802,7 @@
         stage.innerHTML = `
           <div class="screen p4-screen">
             <header class="p4-header">
-              <div class="p4-title">你的<span class="p4-year-badge">2027</span>稀有元素格是</div>
+              <div class="p4-title">你的<span class="p4-year-badge">2027</span>稀有元素格是<span class="p4-step-pill">1/2</span></div>
             </header>
 
             <div class="p4-reveal-flash" id="p4RevealFlash"></div>
@@ -4804,12 +4862,12 @@
               <span class="prop-text">${el.physProp}</span>
             </div>
 
-            <footer class="p4-cta-area">
+            <footer class="p4-cta-area p4-next-pass">
               <div class="cta-eyebrow">
-                <span class="cta-eyebrow-icon cta-hand-bob">👇</span>
-                <span>还没完！点下方拆封你的2027外挂</span>
+                <span class="cta-eyebrow-icon cta-hand-bob">🔒</span>
+                <span>第 2/2 步：拆封 2027 外挂 &amp; 领晒单海报</span>
               </div>
-              <button class="btn btn-primary btn-shine p4-cta-btn" id="openAdBtn" type="button"><span>拆封我的专属催化剂</span><span class="cta-btn-arrow">→</span></button>
+              <button class="btn btn-primary btn-shine p4-cta-btn" id="openAdBtn" type="button"><span>拆封外挂 &amp; 生成翻盘卡</span><span class="cta-btn-arrow">→</span></button>
             </footer>
           </div>
         `;
@@ -5088,16 +5146,14 @@
         drawRoundedRect(ctx, 16, 16, 718, 1302, 34, null, "#111111", 8);
         ctx.textBaseline = "middle";
 
-        /* ===== 第三层级（极简眉标，轻巧退后） ===== */
+        /* ===== 顶部强辨识度眉标（朋友圈缩略图一眼看懂） ===== */
         ctx.save();
         ctx.translate(375, 50);
-        ctx.setLineDash([6, 5]);
-        drawRoundedRect(ctx, -126, -17, 252, 34, 17, "#F8FAFC", "#CBD5E1", 2);
-        ctx.setLineDash([]);
+        drawRoundedRect(ctx, -214, -22, 428, 44, 22, "#FFE600", "#111111", 4);
         ctx.textAlign = "center";
-        ctx.fillStyle = "#64748B";
-        ctx.font = '800 17px "PingFang SC", "Microsoft YaHei", sans-serif';
-        ctx.fillText("✦ 我的 2027 稀有元素格 ✦", 0, 1);
+        ctx.fillStyle = "#111111";
+        ctx.font = '900 22px "PingFang SC", "Microsoft YaHei", sans-serif';
+        ctx.fillText("⚡ 2027 翻盘体检单 · 稀有元素格 ⚡", 0, 1);
         ctx.restore();
 
         /* ===== 第一层级（绝对视觉主角：超大面积 + 超大字号稀有元素卡片） ===== */
@@ -5247,22 +5303,26 @@
 
         ctx.fillStyle = "#64748B";
         ctx.font = '800 17px "PingFang SC", "Microsoft YaHei", sans-serif';
-        ctx.fillText("▸ 元素催化剂：", 66, 1008);
-        let pFont = 18;
-        ctx.font = `800 ${pFont}px "PingFang SC", "Microsoft YaHei", sans-serif`;
-        while (ctx.measureText(prod.name).width + 24 > 480 && pFont > 14) {
-          pFont -= 1;
-          ctx.font = `800 ${pFont}px "PingFang SC", "Microsoft YaHei", sans-serif`;
+        ctx.fillText("▸ 2027 续命外挂：", 66, 1008);
+        const mX = 216, mY = 988, mW = 456, mH = 40;
+        drawRoundedRect(ctx, mX, mY, mW, mH, 10, "#111111", "#111111", 2);
+        const blockColors = ["#111111", "#27272A", "#3F3F46", "#18181B"];
+        for (let bx = 0; bx < mW - 12; bx += 22) {
+          for (let by = 0; by < 2; by++) {
+            ctx.fillStyle = blockColors[(bx / 22 + by) % blockColors.length];
+            ctx.fillRect(mX + 6 + bx, mY + 4 + by * 16, 20, 15);
+          }
         }
-        const pillW = Math.min(480, ctx.measureText(prod.name).width + 24);
-        drawRoundedRect(ctx, 190, 990, pillW, 36, 10, "#FFFFFF", "#CBD5E1", 2);
-        ctx.fillStyle = "#334155";
-        ctx.fillText(prod.name, 202, 1009);
+        drawRoundedRect(ctx, mX + 114, mY + 5, 228, 30, 8, "#E11D48", "#FFFFFF", 2);
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = '900 17px "PingFang SC", "Microsoft YaHei", sans-serif';
+        ctx.fillText("已打码 · 扫码解锁同款", mX + 228, mY + 21);
 
-        /* ===== 第二层级（次要显眼核心：底部挑衅对比裂变句 + 真实小程序码） ===== */
-        const rarityNum = el.rarity.replace(/^仅/, "");
-        const viralLine1 = `我抽到全网仅 ${rarityNum} 的 ${el.sym}，`;
-        const viralLine2 = "扫码看你能不能比我更稀有 →";
+        /* ===== 第二层级（次要显眼核心：底部熟人互动裂变句 + 真实小程序码） ===== */
+        const shortName = el.cn.replace(/\s+/g, "");
+        const viralLine1 = `刚测完，2027 我是「${shortName}」`;
+        const viralLine2 = "扫码测咱俩合不合，顺便看你的外挂 →";
 
         ctx.textAlign = "left";
         let v1Font = 34;
